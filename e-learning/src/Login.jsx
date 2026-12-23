@@ -1,43 +1,93 @@
+import { useNavigate } from "react-router-dom";
+import { useState,useEffect } from "react";
+
 function Login() {
+  const navigate = useNavigate()
+  const [formData, setFormData] = useState({
+    username: "",
+    password: "",
+  });
+
+  // Component loaded
+  useEffect(() => {
+    console.log("Login component loaded");
+  }, []);
+
+  // Handle input changes
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+
+  const handleLogin =async(e)=>{
+    e.preventDefault();
+
+    try {
+      console.log("login data : ",formData)
+      const response = await fetch(
+        "http://127.0.0.1:8000/Account/LoginViews/",
+        {
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json"
+          },
+          body:JSON.stringify(formData)
+        }
+      );
+      const data = await response.json();
+      if (response.ok) {
+        console.log("Login Successful",data)
+      }
+      const username = data['username']
+      alert(username)
+      localStorage.setItem("username",username)
+      navigate("/")
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <>
-      <form>
-        <div className="form-group">
-          <label for="exampleInputEmail1">Email address</label>
-          <input
-            type="email"
-            className="form-control"
-            id="exampleInputEmail1"
-            aria-describedby="emailHelp"
-            placeholder="Enter email"
-          />
-          <small id="emailHelp" className="form-text text-muted">
-            We'll never share your email with anyone else.
-          </small>
-        </div>
-        <div className="form-group">
-          <label for="exampleInputPassword1">Password</label>
-          <input
-            type="password"
-            className="form-control"
-            id="exampleInputPassword1"
-            placeholder="Password"
-          />
-        </div>
-        <div className="form-group form-check">
-          <input
-            type="checkbox"
-            className="form-check-input"
-            id="exampleCheck1"
-          />
-          <label className="form-check-label" for="exampleCheck1">
-            Check me out
-          </label>
-        </div>
-        <button type="submit" className="btn btn-primary">
-          Submit
-        </button>
-      </form>
+      <div className="container">
+        <form onSubmit={handleLogin}>
+          <div className="form-group mb-3">
+            <label htmlFor="username">UserName : </label>
+            <input
+              type="text"
+              className="form-control"
+              id="username"
+              name="username"
+              placeholder="Enter UserName"
+              value={formData.username}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <div className="form-group mb-3">
+            <label htmlFor="password">password : </label>
+            <input
+              type="password"
+              className="form-control"
+              id="password"
+              name="password"
+              placeholder="Enter password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
+          <button type="submit">
+            login
+          </button>
+        </form>
+      </div>
     </>
   );
 }

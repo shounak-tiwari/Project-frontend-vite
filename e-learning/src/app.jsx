@@ -43,17 +43,6 @@ function App() {
           </ul>
         </div>
       </div>
-
-
-
-      <div className='container'>
-        {page =='home' && <Home/>}
-        {page =='about' && <About/>}
-        {page =='placement' && <Placement/>}
-        {page =='Login' && <Login/>}
-        {page =='Help' && <Help/>}
-        {page =='Signup' && <Signup/>}
-      </div>
     </>
   );
 }
