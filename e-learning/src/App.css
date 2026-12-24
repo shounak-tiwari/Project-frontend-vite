@@ -1,0 +1,7 @@
+.account_section{
+    display: none;
+}
+
+.profilemain:hover .account_section{
+    display: block;
+}

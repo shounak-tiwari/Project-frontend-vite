@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import {useNavigate}  from "react-router-dom"
-
+import { useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 function Signup() {
-
-    const Navigate = useNavigate();
+  const Navigate = useNavigate();
   // Form data state
   const [formData, setFormData] = useState({
     username: "",
@@ -91,8 +90,8 @@ function Signup() {
 
       if (response.ok) {
         setMessage(data.message || "Account verified successfully!");
-        
-        Navigate("/Login",{ replace:true});
+
+        Navigate("/Login", { replace: true });
         setShowOtp(false);
         setOtp("");
       } else {
@@ -162,21 +161,43 @@ function Signup() {
                     />
                   </div>
 
-                  <button type="submit" disabled={loading}>
+                  <button type="submit" className="btn btn-primary  w-100" disabled={loading}>
                     {loading ? "please wait" : "signup"}
                   </button>
+                  <br />
+                  <li className="btn btn-light w-100 mt-2">
+                    <NavLink className="nav-link" to="/login">
+                      i already have an account
+                    </NavLink>
+                  </li>
                 </form>
               )}
 
               {/* OTP VERIFICATION */}
-              {showOtp &&(
+              {showOtp && (
                 <form onSubmit={verifyOTP}>
-                    <div className="form-group mb-3">
-                        <label htmlFor="otp">Enter OTP</label>
-                        <input type="text" className="form-control" id="otp" name="otp" placeholder="enter OTP" value={otp} onChange={(e)=>setOtp(e.target.value)}  required/>
-                    </div>
+                  <div className="form-group mb-3">
+                    <label htmlFor="otp">Enter OTP</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      id="otp"
+                      name="otp"
+                      placeholder="enter OTP"
+                      value={otp}
+                      onChange={(e) => setOtp(e.target.value)}
+                      required
+                    />
+                  </div>
 
-                    <button type="submit" className="btn btn-success w-100" disabled = {loading}> {loading ? "verifying" : "verify otp"}</button>
+                  <button
+                    type="submit"
+                    className="btn btn-success w-100"
+                    disabled={loading}
+                  >
+                    {" "}
+                    {loading ? "verifying" : "verify otp"}
+                  </button>
                 </form>
               )}
             </div>
